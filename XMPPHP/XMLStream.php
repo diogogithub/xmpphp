@@ -702,7 +702,13 @@ class XMLStream
         }
         $obj = new XMLObj($name, $ns, $attr);
         if ($this->xml_depth > 1) {
-            $this->xmlobj[$this->xml_depth - 1]->subs[] = $obj;
+            $pi = $this->xml_depth - 1;
+            if (isset($this->xmlobj[$pi])) {
+                if (!isset($this->xmlobj[$pi]->subs) || !is_array($this->xmlobj[$pi]->subs)) {
+                    $this->xmlobj[$pi]->subs = [];
+                }
+                $this->xmlobj[$pi]->subs[] = $obj;
+            }
         }
         $this->xmlobj[$this->xml_depth] = $obj;
     }
